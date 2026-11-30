@@ -1,0 +1,305 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  }
+
+.container {
+background: #000;
+min-height: 100vh;
+width: 100%;
+position: relative;
+overflow: hidden;
+}
+
+/* ================= HEADER ================= */
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 80%;
+margin: auto;
+padding: 20px 0;
+position: relative;
+z-index: 100;
+}
+
+/* Logo */
+.logo {
+width: 50px;
+height: auto;
+object-fit: contain;
+}
+
+/* ================= HAMBURGER MENU ================= */
+
+.menu-btn {
+width: 35px;
+height: 28px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+cursor: pointer;
+z-index: 101;
+}
+
+.menu-btn span {
+width: 100%;
+height: 4px;
+background: #fff;
+border-radius: 5px;
+transition: 0.3s;
+}
+
+/* Hamburger Animation */
+
+.menu-btn.active span:nth-child(1) {
+transform: translateY(12px) rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2) {
+opacity: 0;
+}
+
+.menu-btn.active span:nth-child(3) {
+transform: translateY(-12px) rotate(-45deg);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+position: absolute;
+top: 75px;
+right: 0;
+width: 200px;
+background: #222;
+border-radius: 10px;
+padding: 10px;
+
+opacity: 0;
+visibility: hidden;
+transform: translateY(-10px);
+
+transition: 0.3s;
+}
+
+.navbar.active {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+
+.navbar ul {
+display: flex;
+flex-direction: column;
+list-style: none;
+}
+
+.navbar ul li {
+display: block;
+width: 100%;
+}
+
+.navbar ul li a {
+display: block;
+color: #fff;
+text-decoration: none;
+padding: 12px;
+margin: 0;
+border-radius: 5px;
+transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+background: #fff;
+color: #000;
+}
+
+/* ================= CONTENT ================= */
+
+.content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 80%;
+margin: auto;
+min-height: 75vh;
+gap: 30px;
+}
+
+.content .text {
+width: 45%;
+color: #fff;
+}
+
+.content .text h2 {
+font-size: clamp(25px, 4vw, 40px);
+text-transform: uppercase;
+}
+
+.content .text p {
+font-size: clamp(14px, 2vw, 18px);
+margin: 20px 0;
+line-height: 1.7;
+}
+
+.content .text a {
+display: inline-block;
+text-decoration: none;
+background: #fff;
+color: #000;
+padding: 10px 20px;
+border-radius: 20px;
+transition: 0.3s;
+}
+
+.content .text a:hover {
+background: #DDDEEA;
+}
+
+/* ================= IMAGE ================= */
+
+.content .imge {
+width: 40%;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.content .imge img {
+width: 100%;
+max-width: 300px;
+height: auto;
+object-fit: contain;
+}
+
+/* ================= ICONS ================= */
+
+.icons {
+position: absolute;
+bottom: 20px;
+left: 50%;
+transform: translateX(-50%);
+
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 15px;
+}
+
+.icons img {
+width: 40px;
+max-width: 12vw;
+height: auto;
+transition: 0.5s;
+cursor: pointer;
+}
+
+.icons img:hover {
+transform: scale(1.2);
+}
+
+/* ================= TABLETS ================= */
+
+@media (max-width: 992px) {
+
+header,
+.content {
+width: 90%;
+}
+
+.content .text h2 {
+font-size: 32px;
+}
+
+.content .imge img {
+max-width: 250px;
+}
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+header {
+width: 90%;
+padding: 20px 0;
+}
+
+.logo {
+width: 45px;
+}
+
+.content {
+width: 90%;
+flex-direction: column;
+justify-content: center;
+text-align: center;
+gap: 30px;
+padding: 30px 0 100px;
+}
+
+.content .text {
+width: 100%;
+}
+
+.content .text h2 {
+font-size: 28px;
+}
+
+.content .text p {
+font-size: 15px;
+margin: 15px 0;
+}
+
+.content .imge {
+width: 100%;
+}
+
+.content .imge img {
+max-width: 220px;
+}
+
+.icons {
+bottom: 15px;
+width: 100%;
+gap: 12px;
+}
+
+.icons img {
+width: 35px;
+}
+
+.navbar {
+top: 70px;
+width: 180px;
+}
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 360px) {
+
+.content .text h2 {
+font-size: 23px;
+}
+
+.content .text p {
+font-size: 14px;
+}
+
+.content .imge img {
+max-width: 180px;
+}
+
+.menu-btn {
+width: 30px;
+height: 25px;
+}
+
+.navbar {
+width: 160px;
+}
+}
